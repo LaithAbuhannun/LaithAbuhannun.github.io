@@ -446,13 +446,13 @@ const SKILLS = [
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const poster = p => `media/${p.img || p.v}.jpg?v=3`;
+const poster = p => `media/${p.img || p.v}.jpg?v=4`;
 const PLAY = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>';
 
 // showreel
 const reelItems = P.filter(p => p.v && !p.portrait);
 $('#reel').innerHTML = [...reelItems, ...reelItems].map(p =>
-  `<div class="reel-item" data-open="${p.id}"><video src="media/${p.v}_p.mp4?v=3" poster="${poster(p)}" muted loop playsinline autoplay preload="metadata"></video><span>${esc(p.t)}</span></div>`).join('');
+  `<div class="reel-item" data-open="${p.id}"><video src="media/${p.v}_p.mp4?v=4" poster="${poster(p)}" muted loop playsinline autoplay preload="metadata"></video><span>${esc(p.t)}</span></div>`).join('');
 
 // filters
 const CATS = ['All', 'AI & ML', 'Full-stack', 'Research', 'Startup', 'Systems'];
@@ -467,8 +467,8 @@ $('#filters').addEventListener('click', e => {
 
 function cardHTML(p, n) {
   const media = p.portrait
-    ? `<img class="bgblur" src="${poster(p)}" alt=""><div class="fg"><img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy"></div><video data-src="media/${p.v}.mp4?v=3" muted loop playsinline preload="none"></video>`
-    : `<img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy">${p.v ? `<video data-src="media/${p.v}_p.mp4?v=3" muted loop playsinline preload="none"></video>` : ''}`;
+    ? `<img class="bgblur" src="${poster(p)}" alt=""><div class="fg"><img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy"></div><video data-src="media/${p.v}.mp4?v=4" muted loop playsinline preload="none"></video>`
+    : `<img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy">${p.v ? `<video data-src="media/${p.v}_p.mp4?v=4" muted loop playsinline preload="none"></video>` : ''}`;
   return `<a class="card ${p.big && cat === 'All' ? 'big' : ''}" href="#${p.id}" data-open="${p.id}">
     <div class="shot ${p.portrait ? 'portrait' : ''}">${media}
       <div class="ov"><span class="tag ${p.live ? 'live' : ''}">${esc(p.live || p.kind)}</span><span class="play">${PLAY}</span></div></div>
@@ -512,7 +512,7 @@ function open(id, push = true) {
   const p = P[i], prev = P[i - 1], next = P[i + 1];
   const hasTrailer = !!p.trailer;
   const playerFor = which => p.v
-    ? `<video src="media/${p.v}.mp4?v=3" poster="${poster(p)}" controls autoplay playsinline></video>`
+    ? `<video src="media/${p.v}.mp4?v=4" poster="${poster(p)}" controls autoplay playsinline></video>`
     : `<img src="${poster(p)}" alt="${esc(p.t)}">`;
   $('#sheet').innerHTML = `
     <div class="kicker"><b>${esc(p.kind)}</b><span>${esc(p.when)}</span><span>${p.cats.map(esc).join(' · ')}</span></div>
