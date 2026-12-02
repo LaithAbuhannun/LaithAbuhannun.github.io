@@ -189,7 +189,7 @@ footer{display:flex;justify-content:space-between;padding:40px 0 50px;color:var(
 .sheet h3{font-size:clamp(34px,4.5vw,56px);letter-spacing:-.045em;line-height:1;font-weight:600;margin:14px 0 14px}
 .sheet .desc{font-size:19px;color:var(--soft);max-width:760px;line-height:1.55}
 .player{margin:30px 0 8px;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);position:relative}
-.player video{width:100%;max-height:70vh;object-fit:contain;background:#000}
+.player video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;display:block}
 .player.portrait video{max-height:72vh}
 .player img{width:100%}
 .tabs{display:flex;gap:6px;margin-top:26px}
@@ -273,7 +273,7 @@ footer{display:flex;justify-content:space-between;padding:40px 0 50px;color:var(
   <div class="wrap">
     <div class="sh">
       <div><span class="idx">01 · Selected work</span><h2>Things I've <em>built</em></h2></div>
-      <p>Newest first. Hover a project to see it running, click it for the full story, video and code.</p>
+      <p>Newest first. Hover a project for a preview. Click it to watch the trailer and read how it works.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div id="projects"></div>
@@ -339,7 +339,7 @@ const P = [
      'Automatic incidents with debouncing, live logs and a hand-built SVG dashboard. Deployed on Render with Docker and Gunicorn, with password and SSRF protection.'],
   s:['Python','Flask','SQLite','Linux networking','Docker','GitHub Actions'],
   l:[['Live app','https://rootline-je9x.onrender.com'],['Demo (no login)','https://laithabuhannun.github.io/rootline/'],['Code',GH+'rootline']],
-  cap:'Recording of the dashboard: an app crash is injected and Rootline pins the root cause on the TCP layer.'},
+  cap:'Real recordings: monitoring test sites locally, then the Linux lab replay.'},
  {id:'hardshipdesk', v:'hardshipdesk', year:2026, when:'Nov 2026', kind:'Personal project', cats:['Full-stack'],
   t:'HardshipDesk', one:'A lender CRM that makes sure no hardship request misses its 21-day legal deadline.',
   d:'Under the National Credit Code a lender has 21 days to respond to a hardship notice, and banks have been fined millions for missing it. HardshipDesk puts a live countdown on every case.',
@@ -390,15 +390,15 @@ const P = [
      'Filtered a large exercise dataset into a clean library by gender, difficulty and equipment, tested against 50+ persona test cases.',
      'Added an AI body scan and nutrition scanner, tracked onboarding drop-off with PostHog, and made AI UGC with Higgsfield for marketing.'],
   s:['Flutter','Supabase','Python','LLM agents','PostHog'],
-  l:[['appgymgpt.com','https://appgymgpt.com']], cap:'A short reel cut from the app’s own screens and exercise demos.'},
- {id:'ed', img:'ed', year:2026, when:'Mar – May 2026', kind:'Data science project', cats:['AI & ML','Research'],
+  l:[['appgymgpt.com','https://appgymgpt.com']], cap:'Recorded in the iOS Simulator: the AI chat building a real plan.'},
+ {id:'ed', v:'ed', year:2026, when:'Mar – May 2026', kind:'Data science project', cats:['AI & ML','Research'],
   t:'ED wait-time prediction', one:'Using a local LLM to read triage complaints and predict how long patients wait.',
   d:'Can a small local LLM read a patient’s chief complaint and add useful signal to predicting door-to-room wait in an emergency department? I tested it on 117,835 real, de-identified visits.',
   b:['Ran Qwen2.5-3B-Instruct locally to score each chief complaint’s urgency, then used the scores as features for the wait-time model.',
      'Fixed calibration problems (scores that weren’t monotonic and bunched at level 3) with a tighter rubric, smaller batches and chain-of-thought.',
      'Audited the scores with Spearman correlation against real wait-time quintiles. One surprise in the data: “urgent” patients waited longer than less urgent ones.'],
   s:['Python','pandas','Qwen2.5','scikit-learn','Jupyter'],
-  l:[['Code',GH+'emergency-department']], cap:'Chart made from the project’s dataset (MC-MED): median door-to-room wait by triage level.'},
+  l:[['Code',GH+'emergency-department']], cap:'Chart made from the project’s dataset (MC-MED).'},
  {id:'planner', v:'dayplanner', year:2025, when:'Nov 2025', kind:'Personal project', cats:['AI & ML'],
   t:'Personal Day Assistant', one:'One click and an agent reads my calendar, inbox and the weather, then plans my day.',
   d:'A browser agent that opens Google Calendar, Gmail and the weather in a real Chrome window, captures them, and writes a daily brief.',
@@ -414,7 +414,7 @@ const P = [
      'A safety layer flags risky language for human follow-up, separate from the sentiment score. Shown at the UTS AI Showcase.'],
   s:['Python','PyTorch','Transformers','DistilBERT','Flask','Chart.js'],
   l:[['Code',GH+'medicalsentimentanalysis']], cap:'The real dashboard, replaying predictions from the model’s own logs.'},
- {id:'bcr', v:'bcr', year:2025, when:'2025', kind:'Personal project · UTS AI Showcase', cats:['AI & ML','Full-stack'], portrait:true,
+ {id:'bcr', v:'bcr', year:2025, when:'2025', kind:'Personal project · UTS AI Showcase', cats:['AI & ML','Full-stack'],
   t:'Business Card Reader', one:'Photo of a pile of business cards in, clean contacts out.',
   d:'I trained the detection model and built the whole app around it, from the camera to your contacts.',
   b:['Custom YOLOv8 model finds and crops every card in the photo, even several at once (mAP@0.5 ≈ 0.84).',
@@ -452,7 +452,7 @@ const PLAY = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-
 // showreel
 const reelItems = P.filter(p => p.v && !p.portrait);
 $('#reel').innerHTML = [...reelItems, ...reelItems].map(p =>
-  `<div class="reel-item" data-open="${p.id}"><video src="media/${p.v}.mp4" poster="${poster(p)}" muted loop playsinline autoplay preload="metadata"></video><span>${esc(p.t)}</span></div>`).join('');
+  `<div class="reel-item" data-open="${p.id}"><video src="media/${p.v}_p.mp4" poster="${poster(p)}" muted loop playsinline autoplay preload="metadata"></video><span>${esc(p.t)}</span></div>`).join('');
 
 // filters
 const CATS = ['All', 'AI & ML', 'Full-stack', 'Research', 'Startup', 'Systems'];
@@ -468,7 +468,7 @@ $('#filters').addEventListener('click', e => {
 function cardHTML(p, n) {
   const media = p.portrait
     ? `<img class="bgblur" src="${poster(p)}" alt=""><div class="fg"><img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy"></div><video data-src="media/${p.v}.mp4" muted loop playsinline preload="none"></video>`
-    : `<img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy">${p.v ? `<video data-src="media/${p.v}.mp4" muted loop playsinline preload="none"></video>` : ''}`;
+    : `<img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy">${p.v ? `<video data-src="media/${p.v}_p.mp4" muted loop playsinline preload="none"></video>` : ''}`;
   return `<a class="card ${p.big && cat === 'All' ? 'big' : ''}" href="#${p.id}" data-open="${p.id}">
     <div class="shot ${p.portrait ? 'portrait' : ''}">${media}
       <div class="ov"><span class="tag ${p.live ? 'live' : ''}">${esc(p.live || p.kind)}</span><span class="play">${PLAY}</span></div></div>
@@ -512,7 +512,7 @@ function open(id, push = true) {
   const p = P[i], prev = P[i - 1], next = P[i + 1];
   const hasTrailer = !!p.trailer;
   const playerFor = which => p.v
-    ? `<video src="media/${which === 'trailer' ? p.trailer : p.v + '.mp4'}" poster="${poster(p)}" controls autoplay muted playsinline loop></video>`
+    ? `<video src="media/${p.v}.mp4" poster="${poster(p)}" controls autoplay playsinline></video>`
     : `<img src="${poster(p)}" alt="${esc(p.t)}">`;
   $('#sheet').innerHTML = `
     <div class="kicker"><b>${esc(p.kind)}</b><span>${esc(p.when)}</span><span>${p.cats.map(esc).join(' · ')}</span></div>
