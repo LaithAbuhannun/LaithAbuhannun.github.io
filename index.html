@@ -220,6 +220,30 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .job .k{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tag{font:400 12px var(--mono);padding:5px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--soft)}
 
+
+/* community */
+.cintro{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:40px;align-items:end}
+.cintro .role{font:400 clamp(34px,3.6vw,50px)/1.02 var(--serif);letter-spacing:-.015em}
+.cintro .role em{color:var(--accent)}
+.cintro .role small{display:block;font:400 13px var(--mono);color:var(--muted);letter-spacing:0;margin-bottom:14px}
+.cintro p{color:var(--soft);font-size:16.5px}
+.cintro p+p{margin-top:12px}
+.cintro p b{color:var(--text);font-weight:500}
+.mosaic{display:grid;grid-template-columns:1fr 1fr .82fr;grid-template-rows:380px 320px;gap:14px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.mosaic figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s;filter:saturate(.92)}
+.mosaic figure:hover img{transform:scale(1.045);filter:saturate(1.05)}
+.mosaic figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.72))}
+.mosaic figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.mosaic figcaption b{font:400 24px/1.1 var(--serif);font-weight:400;color:#fff}
+.mosaic figcaption span{font:400 11.5px var(--mono);color:rgba(255,255,255,.75);white-space:nowrap}
+.mosaic .f1{grid-column:1/3;grid-row:1}
+.mosaic .f1 img{object-position:50% 62%}
+.mosaic .f2{grid-column:3;grid-row:1/3}
+.mosaic .f3{grid-column:1;grid-row:2}
+.mosaic .f4{grid-column:2;grid-row:2}
+.mosaic figure.rv{transition-delay:var(--d,0s)}
+
 /* about */
 .about{display:grid;grid-template-columns:1.25fr .75fr;gap:64px}
 .about .big p{font:400 clamp(26px,2.6vw,34px)/1.3 var(--serif);letter-spacing:-.01em;color:var(--soft)}
@@ -317,7 +341,8 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
   .sqs{grid-template-columns:repeat(3,1fr)}
   .idxl a{grid-template-columns:1fr auto}.idxl span,.idxl small{grid-column:1/-1}.idxl i{grid-row:1;grid-column:2}
   .job{grid-template-columns:1fr;gap:6px;padding-left:38px}
-  .about,.sheet .cols{grid-template-columns:1fr}
+  .about,.sheet .cols,.cintro{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:260px 300px 220px}.mosaic .f1{grid-column:1/3;grid-row:1}.mosaic .f2{grid-column:1;grid-row:2}.mosaic .f3{grid-column:2;grid-row:2}.mosaic .f4{grid-column:1/3;grid-row:3}
   .achl a,.achl div.r{grid-template-columns:1fr}.achl i{text-align:left}
   .dean{grid-template-columns:auto 1fr}.dean .y{grid-column:1/-1}
   .links{grid-template-columns:1fr}
@@ -329,6 +354,8 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
   .sheet-in{padding:28px 20px}
   .art .hl{max-width:70%}
   .statement{padding:120px 0 110px}
+  .mosaic{grid-template-columns:1fr;grid-template-rows:240px 400px 240px 240px}.mosaic .f1,.mosaic .f2,.mosaic .f3,.mosaic .f4{grid-column:1;grid-row:auto}
+  .mosaic figcaption span{display:none}.mosaic figcaption b{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.statement .w{color:var(--text)}}
 </style>
@@ -342,6 +369,7 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
   <div class="r">
     <a class="l" href="#work">Work</a>
     <a class="l" href="#experience">Experience</a>
+    <a class="l" href="#community">Community</a>
     <a class="l" href="#about">About</a>
     <a class="cta" href="#contact">Get in touch</a>
   </div>
@@ -409,6 +437,25 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
   </div>
 </section>
 
+<section class="s" id="community">
+  <div class="wrap">
+    <div class="sh"><h2>Beyond the <em>code</em></h2><div class="meta">UTS AI Society<br>events &amp; community</div></div>
+    <div class="cintro">
+      <div class="role rv"><small>2025 · UTS AI Society</small>Vice <em>President</em></div>
+      <div class="rv">
+        <p>I helped run <b>The Neural Network</b>, our society's flagship night at UTS Startups: three industry speakers from <b>The Square Wave</b>, <b>Relevance AI</b> and <b>Adobe</b>, plus live AI debates, for a packed room.</p>
+        <p>I also represented the society at <b>Canva's AI Vision</b>, talking with people across AI, product and design about where this is all going.</p>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure class="f1 rv"><img src="media/community/team.jpg" alt="The UTS AI Society team at The Neural Network event" loading="lazy"><figcaption><b>The team behind The Neural Network</b><span>UTS Startups · Nov 2025</span></figcaption></figure>
+      <figure class="f2 rv" style="--d:.12s"><img src="media/community/vision.jpg" alt="Laith at Canva AI Vision" loading="lazy"><figcaption><b>Canva AI Vision</b><span>Nov 2025</span></figcaption></figure>
+      <figure class="f3 rv" style="--d:.2s"><img src="media/community/panel.jpg" alt="Live AI debate at The Neural Network" loading="lazy"><figcaption><b>Live AI debates</b><span>The Neural Network</span></figcaption></figure>
+      <figure class="f4 rv" style="--d:.28s"><img src="media/community/room.jpg" alt="A full room at The Neural Network" loading="lazy"><figcaption><b>A full house</b><span>3 industry speakers</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="s" id="about">
   <div class="wrap">
     <div class="sh"><h2>About <em>me</em></h2><div class="meta">Sydney, Australia<br>English · Arabic</div></div>
@@ -463,7 +510,7 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
 </div>
 
 <script>
-const V = 8;
+const V = 9;
 const GH = 'https://github.com/LaithAbuhannun/';
 const P = [
  {id:'gymgpt', v:'gymgpt', when:'Live since Aug 2026', kind:'Startup · co-founder', live:'On the App Store',
@@ -568,6 +615,8 @@ const SKILLS = [
  ['Data & infra',['MongoDB','PostgreSQL','SQL Server','Supabase','Docker','Azure','Linux','CI/CD']],
 ];
 const ACH = [
+ ['2025','4th of ~140 teams · ICPC','International Collegiate Programming Contest · Team Octillery',''],
+ ['Nov 2025','Vice President','UTS AI Society',''],
  ['Jan 2026',"Dean's List 2026",'UTS · Faculty of Engineering & IT','Recognised for outstanding academic achievement in Engineering and IT.',1],
  ['Jul 2025','AI Automation Internship','Edgo','Certificate of completion for Microsoft 365 automation, AI tools and documentation.'],
  ['Nov 2025','Intro to AI & ML on Google Cloud','Google Cloud Skills Boost',''],
