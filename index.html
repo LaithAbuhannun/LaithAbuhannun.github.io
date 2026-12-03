@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laith Abuhannun · AI & Software Engineer</title>
-<meta name="description" content="Laith Abuhannun, AI and software engineer in Sydney. GymGPT co-founder, ownaAI helpdesk agent, honours research in maritime ship segmentation.">
+<meta name="description" content="Laith Abuhannun, AI and software engineer in Sydney. GymGPT co-founder, Rootline, honours research in ship segmentation, FractureScan AI.">
 <meta property="og:title" content="Laith Abuhannun · AI & Software Engineer">
-<meta property="og:description" content="Agents, computer vision and the systems around them. Projects, recordings and code.">
-<meta property="og:image" content="media/rootline.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<meta property="og:description" content="Agents, computer vision and the systems around them. Projects, demos and code.">
+<meta property="og:image" content="media/thumbs/gymgpt.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0b0c; --bg2:#111113; --card:#141416; --card2:#19191c; --line:#232327; --line2:#2e2e33;
-  --text:#f2efe8; --soft:#bdb9b0; --muted:#8a877f; --dim:#5d5b56;
-  --accent:#ff6a3d; --accent2:#ffb38a; --ok:#5fd4a0;
-  --serif:'Instrument Serif',Georgia,serif; --mono:'Geist Mono',ui-monospace,monospace;
-  --r:22px; --wrap:1240px;
+  --bg:#0a0a0b;--bg2:#111113;--card:#141416;--card2:#19191c;--line:#232327;--line2:#2f2f34;
+  --text:#f3f0ea;--soft:#c2beb5;--muted:#8d8981;--dim:#5e5c57;
+  --accent:#ff6a3d;--accent2:#ffb38a;--ok:#5fd4a0;
+  --serif:'Instrument Serif',Georgia,serif;--mono:'Geist Mono',ui-monospace,monospace;
+  --wrap:1240px;--ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -26,267 +26,289 @@ img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--accent);color:#120804}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.45}
 
 /* nav */
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
-  padding:6px 6px 6px 18px;border-radius:999px;background:rgba(20,20,22,.72);backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
-.nav .me{font-weight:600;letter-spacing:-.01em;margin-right:12px;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.nav .me i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,212,160,.15)}
-.nav a.l{padding:8px 14px;border-radius:999px;color:var(--soft);font-size:14px;transition:.2s}
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(18,18,20,.72);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
+.nav .me{font-weight:700;letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
+.nav .me b{color:var(--accent)}
+.nav a.l{padding:8px 13px;border-radius:999px;color:var(--soft);font-size:14px;transition:.2s}
 .nav a.l:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.nav a.cta{padding:9px 16px;border-radius:999px;background:var(--text);color:#111;font-weight:600;font-size:14px;margin-left:4px}
+.nav a.cta{padding:9px 16px;border-radius:999px;background:var(--text);color:#111;font-weight:600;font-size:14px}
 
 /* hero */
-.hero{position:relative;padding:150px 0 70px;overflow:hidden}
-.hero .glow.a{width:620px;height:620px;background:#ff6a3d;top:-260px;right:-120px;opacity:.22}
-.hero .glow.b{width:520px;height:520px;background:#5b6cff;top:120px;left:-300px;opacity:.13}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--soft);padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.02)}
-.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,212,160,.6)}80%{box-shadow:0 0 0 8px rgba(95,212,160,0)}}
-.hero h1{font-size:clamp(48px,8.4vw,124px);line-height:.92;letter-spacing:-.055em;font-weight:600;margin:28px 0 28px;max-width:1100px}
-.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--accent2)}
-.hero .sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end}
-.hero p.lead{font-size:20px;line-height:1.55;color:var(--soft);max-width:600px}
-.hero p.lead b{color:var(--text);font-weight:500}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .2s,background .2s}
-.btn.p{background:var(--accent);color:#170904}
-.btn.p:hover{transform:translateY(-2px);background:#ff7d55}
-.btn.g{border:1px solid var(--line2);color:var(--text)}
-.btn.g:hover{background:rgba(255,255,255,.05)}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:22px;gap:20px}
-.meta div span{display:block;font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.meta div{font-size:15px;color:var(--soft)}
+.hero{position:relative;padding:140px 0 70px;overflow:hidden}
+.hero .glow.a{width:620px;height:620px;background:var(--accent);right:-160px;top:-120px;opacity:.28}
+.hero .glow.b{width:520px;height:520px;background:#3b46c8;left:-220px;top:260px;opacity:.18}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid var(--line2);border-radius:999px;font:500 13px var(--mono);color:var(--soft);background:rgba(255,255,255,.02)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,212,160,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(95,212,160,.05)}}
+.hero h1{font:800 clamp(56px,9vw,128px)/.9 Geist;letter-spacing:-.06em;margin:26px 0 0}
+.hero h1 em{color:var(--accent2);font-size:1.04em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.rot{margin-top:26px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;color:var(--soft);display:flex;gap:.35em;flex-wrap:wrap;align-items:baseline}
+.rot .words{position:relative;display:inline-grid;color:var(--text)}
+.rot .words span{grid-area:1/1;font-family:var(--serif);font-style:italic;font-size:1.15em;opacity:0;transform:translateY(60%);transition:opacity .6s,transform .7s var(--ease);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.rot .words span.on{opacity:1;transform:none}
+.rot .words span.out{opacity:0;transform:translateY(-60%)}
+.hero .lead{margin-top:22px;max-width:560px;font-size:18px;color:var(--soft)}
+.hero .lead b{color:var(--text);font-weight:500}
+.btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:600;font-size:15px;border:1px solid var(--line2);background:var(--card);transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:#44444a}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#170904}
+.intro{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line2);background:#000;aspect-ratio:4/5;box-shadow:0 40px 120px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,106,61,.08)}
+.intro video,.intro img{width:100%;height:100%;object-fit:cover}
+.intro .tag{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);font:500 12px var(--mono);color:#fff}
+.intro .tag i{width:7px;height:7px;border-radius:50%;background:#ff4b3e;animation:pulse 1.6s infinite}
+.intro .snd{position:absolute;right:14px;bottom:14px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center;transition:.2s}
+.intro .snd:hover{transform:scale(1.04)}
+.intro .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px;color:#ddd}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:70px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hstats div{background:var(--bg);padding:22px 22px 20px}
+.hstats b{display:block;font:700 34px Geist;letter-spacing:-.04em}
+.hstats b em{color:var(--accent2)}
+.hstats span{font-size:13.5px;color:var(--muted)}
 
-/* showreel strip */
-.reel{position:relative;margin-top:64px}
-.reel-track{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
-.reel:hover .reel-track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-.reel-item{width:420px;aspect-ratio:16/10;border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--card);flex:none;cursor:pointer}
-.reel-item video,.reel-item img{width:100%;height:100%;object-fit:cover;object-position:top}
-.reel-item span{position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:500;padding:6px 11px;border-radius:999px;background:rgba(11,11,12,.72);backdrop-filter:blur(10px)}
-.reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
-.reel::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-.reel::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:90px auto 0}
-.stat{padding:26px 24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.stat b{display:block;font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.stat b em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent2)}
-.stat span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45}
+/* marquee band */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.band .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+.band span{font:600 22px Geist;letter-spacing:-.02em;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.band span em{color:var(--soft)}
+.band span:after{content:"✦";color:var(--accent);font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* section heads */
-section.s{padding:130px 0 0}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
-.sh h2{font-size:clamp(40px,5.4vw,76px);letter-spacing:-.05em;line-height:.95;font-weight:600}
-.sh h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent2);letter-spacing:-.02em}
-.sh p{max-width:420px;color:var(--muted)}
-.idx{font:500 13px var(--mono);color:var(--dim);display:block;margin-bottom:16px}
+.s{padding:120px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.idx{font:500 13px var(--mono);color:var(--accent);letter-spacing:.04em}
+.sh h2{font:800 clamp(40px,5.6vw,76px)/.95 Geist;letter-spacing:-.05em;margin-top:12px}
+.sh h2 em{color:var(--accent2)}
+.sh .eye{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted)}
+.sh p{max-width:400px;color:var(--muted)}
 
-/* filters */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
-.filters button{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);font-size:14px;background:rgba(11,11,12,.8);backdrop-filter:blur(10px);transition:.2s}
-.filters button:hover{color:var(--text);border-color:#45454c}
-.filters button.on{background:var(--text);color:#111;border-color:var(--text)}
-.filters button i{font-style:normal;font:12px var(--mono);opacity:.55;margin-left:6px}
+/* statement */
+.statement{padding:120px 0 0}
+.statement p{font:500 clamp(28px,3.6vw,48px)/1.18 Geist;letter-spacing:-.035em;max-width:1040px;color:var(--dim)}
+.statement p .hl{color:var(--text);background:linear-gradient(90deg,rgba(255,106,61,.28),rgba(255,106,61,.28)) no-repeat 0 88%/0% 30%;transition:background-size 1.2s var(--ease),color .6s}
+.statement p .hl.in{background-size:100% 30%}
+.statement p em{color:var(--accent2)}
 
-/* project grid */
-.year{display:flex;align-items:center;gap:16px;margin:46px 0 22px;font:500 14px var(--mono);color:var(--muted)}
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-.year:first-of-type{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
-.card{cursor:pointer;display:block;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.card.in{opacity:1;transform:none}
-.card.big{grid-column:span 2}
-.shot{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);isolation:isolate}
-.card.big .shot{aspect-ratio:21/10}
-.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.shot video{opacity:0}
-.card:hover .shot video.ready{opacity:1}
-.card:hover .shot img,.card:hover .shot video{transform:scale(1.03)}
-.shot.portrait img.bgblur{filter:blur(28px) brightness(.55);transform:scale(1.2)}
-.shot.portrait .fg{position:absolute;inset:0;display:grid;place-items:center}
-.shot.portrait .fg img,.shot.portrait .fg video{position:relative;width:auto;height:92%;object-fit:contain;border-radius:14px;inset:auto}
-.shot.portrait video{position:absolute!important;left:50%!important;top:4%!important;transform:translateX(-50%)!important}
-.shot .ov{position:absolute;inset:auto 14px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:3}
-.tag{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;background:rgba(11,11,12,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);color:var(--soft)}
-.tag.live{color:var(--ok)}
-.tag.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
-.play{width:46px;height:46px;border-radius:50%;background:var(--text);color:#111;display:grid;place-items:center;transform:scale(.8);opacity:0;transition:.3s}
-.play svg{width:16px;height:16px;margin-left:2px}
-.card:hover .play{opacity:1;transform:none}
-.info{display:flex;justify-content:space-between;gap:16px;padding:16px 4px 0;align-items:flex-start}
-.info h3{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
-.info p{color:var(--muted);font-size:15px;margin-top:4px;line-height:1.5;max-width:560px}
-.info .when{font:500 12.5px var(--mono);color:var(--dim);white-space:nowrap;padding-top:6px;text-align:right}
-.info .when b{display:block;font-weight:500;color:var(--muted);margin-top:3px}
-.empty-filter{color:var(--muted);padding:40px 0}
+/* featured */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fc{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .3s}
+.fc:hover{transform:translateY(-6px);border-color:var(--line2)}
+.fc .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.fc .th img,.fc .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .5s}
+.fc .th video{opacity:0}
+.fc .th video.ready{opacity:1}
+.fc:hover .th img{transform:scale(1.035)}
+.fc .play{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:grid;place-items:center;transform:scale(.8);opacity:0;transition:.35s var(--ease)}
+.fc:hover .play{transform:none;opacity:1}
+.fc .play svg{width:16px;margin-left:3px}
+.fc .num{position:absolute;left:16px;top:16px;font:500 12px var(--mono);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff}
+.fc .info{padding:22px 24px 24px;display:grid;grid-template-columns:1fr auto;gap:8px 20px}
+.fc h3{font:700 26px/1.1 Geist;letter-spacing:-.035em}
+.fc .one{grid-column:1/-1;color:var(--soft);font-size:15.5px}
+.fc .when{font:500 12.5px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.fc .stk{grid-column:1/-1;font:500 12.5px var(--mono);color:var(--dim);margin-top:4px}
+.fc .live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:500 11px var(--mono);color:var(--ok);vertical-align:middle;padding:3px 8px;border-radius:999px;border:1px solid rgba(95,212,160,.3)}
+.fc .live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 
-/* more projects */
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:70px}
-.mini{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column;gap:8px}
-.mini:hover{border-color:#3a3a40;transform:translateY(-3px);background:var(--card2)}
-.mini .t{display:flex;justify-content:space-between;align-items:center;font-weight:600;letter-spacing:-.01em}
-.mini .t span{font:500 12px var(--mono);color:var(--dim)}
-.mini p{color:var(--muted);font-size:14px;line-height:1.5}
-.mini .stk{font:12px var(--mono);color:var(--dim);margin-top:auto}
-.more-h{display:flex;align-items:center;gap:16px;margin-top:80px;font:500 14px var(--mono);color:var(--muted)}
-.more-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.more-h+.more{margin-top:22px}
+/* squares */
+.squares{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.sq{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:block;transition:transform .45s var(--ease),border-color .3s}
+.sq:hover{transform:translateY(-5px);border-color:var(--line2)}
+.sq img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.sq:hover img{transform:scale(1.05)}
+.sq .lbl{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:13px;color:#ddd;opacity:0;transform:translateY(8px);transition:.35s}
+.sq:hover .lbl{opacity:1;transform:none}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card);transition:.3s;display:flex;flex-direction:column;gap:8px}
+.mini:hover{border-color:var(--line2);background:var(--card2)}
+.mini .t{display:flex;justify-content:space-between;font-weight:600;letter-spacing:-.01em}
+.mini .t span{font:500 12px var(--mono);color:var(--muted)}
+.mini p{font-size:14px;color:var(--muted)}
+.mini .stk{font:500 12px var(--mono);color:var(--dim);margin-top:auto}
+.subh{font:500 13px var(--mono);color:var(--muted);margin:48px 0 16px;display:flex;align-items:center;gap:14px}
+.subh:after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* experience */
 .exp{border-top:1px solid var(--line)}
-.job{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:.25s}
-.job:hover{padding-left:12px}
-.job .d{font:500 13px var(--mono);color:var(--dim)}
-.job h4{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.job .o{color:var(--accent2);font-size:15px;margin-top:2px}
-.job p{color:var(--muted);margin-top:8px;font-size:15px;max-width:680px}
-.job .k{font:12px var(--mono);color:var(--dim);text-align:right}
+.job{display:grid;grid-template-columns:200px 1fr 220px;gap:28px;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+.job:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);transition:width 1.2s var(--ease)}
+.job.in:before{width:100%}
+.job .d{font:500 13px var(--mono);color:var(--muted);padding-top:6px}
+.job h4{font:700 26px/1.15 Geist;letter-spacing:-.03em}
+.job h4 span{color:var(--muted);font-weight:500}
+.job .o{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent2);margin-top:2px}
+.job ul{margin-top:14px;list-style:none;display:grid;gap:8px}
+.job li{position:relative;padding-left:20px;color:var(--soft);font-size:15.5px}
+.job li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--accent)}
+.job .k{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:flex-end}
+.job .k span{font:500 12px var(--mono);padding:6px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--soft)}
 
 /* about */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
-.about .big{font-size:clamp(24px,2.5vw,34px);line-height:1.35;letter-spacing:-.02em;color:var(--soft)}
-.about .big b{color:var(--text);font-weight:500}
-.about .big em{font-family:var(--serif);font-style:italic;color:var(--accent2)}
-.skills{display:grid;gap:12px}
-.skill{padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.skill h5{font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.about .big p{font:500 26px/1.35 Geist;letter-spacing:-.025em;color:var(--soft)}
+.about .big b{color:var(--text);font-weight:600}
+.about .big em{color:var(--accent2)}
+.edu{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.edu h5,.skills h5{font:500 12px var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.edu .deg{font:700 21px Geist;letter-spacing:-.02em}
+.edu .u{color:var(--muted);font-size:14.5px;margin-top:2px}
+.edu .badge{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:7px 12px;border-radius:999px;background:rgba(255,106,61,.1);border:1px solid rgba(255,106,61,.3);color:var(--accent2);font-size:13.5px;font-weight:500}
+.skills{margin-top:16px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card);display:grid;gap:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--soft)}
+.chips span{font:500 12.5px var(--mono);padding:6px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--soft)}
+
+/* hobbies */
+.hob{margin-top:90px}
+.hmarq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:0 calc(50% - 50vw);position:relative}
+.hmarq .track{display:flex;width:max-content;animation:mq 26s linear infinite;align-items:center}
+.hmarq .track.rev{animation-direction:reverse;animation-duration:30s}
+.hmarq span{font:800 clamp(56px,8vw,112px)/1 Geist;letter-spacing:-.05em;padding:0 34px;white-space:nowrap}
+.hmarq span.o{color:transparent;-webkit-text-stroke:1.5px #3a3a40}
+.hmarq span.f{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.hmarq span.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--soft)}
+.hmarq i{font-style:normal;color:var(--accent);font-size:36px}
+@keyframes shine{to{background-position:-200% 0}}
+.hcards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.hc{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--card);overflow:hidden}
+.hc .ic{font-size:44px;line-height:1;display:inline-block;animation:bob 3.4s ease-in-out infinite}
+.hc:nth-child(2) .ic{animation-delay:-1.7s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.hc h4{font:700 30px Geist;letter-spacing:-.035em;margin-top:18px}
+.hc h4 em{color:var(--accent2)}
+.hc p{color:var(--muted);margin-top:8px;max-width:420px}
+.hc:after{content:"";position:absolute;right:-80px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,61,.18),transparent 70%);transition:transform 1s var(--ease)}
+.hc:hover:after{transform:scale(1.4)}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ac{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:6px;transition:.35s var(--ease);position:relative;overflow:hidden}
+.ac:hover{transform:translateY(-4px);border-color:var(--line2)}
+.ac.hero2{grid-column:span 2;background:linear-gradient(135deg,rgba(255,106,61,.16),rgba(20,20,22,1) 60%);border-color:rgba(255,106,61,.35)}
+.ac .y{font:500 12px var(--mono);color:var(--muted)}
+.ac h5{font:700 19px/1.25 Geist;letter-spacing:-.02em}
+.ac.hero2 h5{font-size:32px;letter-spacing:-.04em}
+.ac .by{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--accent2)}
+.ac p{font-size:14px;color:var(--muted)}
 
 /* contact */
-.contact{margin:150px 0 0;padding:90px 60px;border-radius:32px;background:radial-gradient(800px 400px at 80% 0%,rgba(255,106,61,.28),transparent 60%),var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
-.contact h2{font-size:clamp(46px,7vw,110px);letter-spacing:-.055em;line-height:.92;font-weight:600;max-width:900px}
-.contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent2);letter-spacing:-.02em}
-.contact p{color:var(--soft);font-size:18px;margin-top:24px;max-width:520px}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
-.links a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:16px;border:1px solid var(--line2);background:rgba(11,11,12,.4);transition:.25s}
-.links a:hover{background:var(--text);color:#111}
-.links a span{font:12px var(--mono);color:var(--dim);display:block}
-.links a:hover span{color:#555}
-footer{display:flex;justify-content:space-between;padding:40px 0 50px;color:var(--dim);font:13px var(--mono)}
+.contact{margin-top:130px;padding:80px 0 0;border-top:1px solid var(--line)}
+.contact h2{font:800 clamp(56px,10vw,150px)/.9 Geist;letter-spacing:-.06em}
+.contact h2 em{color:var(--accent2)}
+.contact p{max-width:520px;color:var(--muted);margin-top:22px;font-size:18px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:.3s;font-size:20px}
+.links a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.links span{display:block;font:500 12px var(--mono);color:var(--muted)}
+footer{display:flex;justify-content:space-between;padding:60px 0 50px;color:var(--dim);font-size:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
 
 /* modal */
-.modal{position:fixed;inset:0;z-index:80;display:none}
-.modal.open{display:block}
-.modal .bd{position:absolute;inset:0;background:rgba(5,5,6,.78);backdrop-filter:blur(10px);animation:fade .3s}
-.sheet{position:absolute;inset:4vh 0 0 0;margin:0 auto;max-width:1120px;background:var(--bg2);border:1px solid var(--line2);border-radius:28px 28px 0 0;
-  overflow-y:auto;animation:up .45s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
-@keyframes fade{from{opacity:0}}
-.sheet .x{position:sticky;top:16px;float:right;margin:16px 16px 0 0;width:42px;height:42px;border-radius:50%;background:rgba(30,30,34,.85);backdrop-filter:blur(10px);border:1px solid var(--line2);font-size:20px;z-index:3}
-.sheet .x:hover{background:var(--text);color:#111}
-.sheet-in{padding:36px 44px 60px}
-.sheet .kicker{font:500 13px var(--mono);color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
-.sheet .kicker b{color:var(--accent2);font-weight:500}
-.sheet h3{font-size:clamp(34px,4.5vw,56px);letter-spacing:-.045em;line-height:1;font-weight:600;margin:14px 0 14px}
-.sheet .desc{font-size:19px;color:var(--soft);max-width:760px;line-height:1.55}
-.player{margin:30px 0 8px;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);position:relative}
-.player video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;display:block}
-.player.portrait video{max-height:72vh}
-.player img{width:100%}
-.tabs{display:flex;gap:6px;margin-top:26px}
-.tabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;color:var(--soft)}
-.tabs button.on{background:var(--text);color:#111;border-color:var(--text)}
-.cap{font-size:13.5px;color:var(--dim);margin-top:8px}
-.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;margin-top:36px}
-.cols h6{font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
-.pts{list-style:none;display:grid;gap:14px}
-.pts li{padding-left:28px;position:relative;color:var(--soft);line-height:1.55}
-.pts li::before{content:"";position:absolute;left:0;top:10px;width:14px;height:1.5px;background:var(--accent)}
-.side-box{display:grid;gap:26px}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;pointer-events:none}
+.modal .bd{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);opacity:0;transition:.35s}
+.sheet{position:relative;width:min(1100px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .55s var(--ease)}
+.modal.open{pointer-events:auto}.modal.open .bd{opacity:1}.modal.open .sheet{transform:none}
+.sheet .x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:40px;height:40px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);font-size:22px;z-index:3}
+.sheet-in{padding:34px 38px 40px}
+.sheet .kicker{display:flex;gap:14px;flex-wrap:wrap;font:500 12.5px var(--mono);color:var(--muted)}
+.sheet .kicker b{color:var(--accent);font-weight:500}
+.sheet h3{font:800 46px/1 Geist;letter-spacing:-.05em;margin:12px 0}
+.sheet .desc{color:var(--soft);font-size:17px;max-width:780px}
+.player{margin-top:24px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.player video{width:100%;aspect-ratio:16/9}
+.sheet .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:28px}
+.sheet h6{font:500 12px var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.pts{list-style:none;display:grid;gap:12px}
+.pts li{position:relative;padding-left:20px;color:var(--soft)}
+.pts li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--accent)}
+.side-box{display:grid;gap:22px;align-content:start}
 .plinks{display:grid;gap:8px}
-.plinks a{display:flex;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);font-weight:500;transition:.2s}
-.plinks a:hover{background:var(--text);color:#111}
-.nav2{display:flex;justify-content:space-between;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);gap:10px}
-.nav2 button{padding:12px 18px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);font-size:14px}
-.nav2 button:hover{color:var(--text);border-color:#45454c}
+.plinks a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);transition:.2s}
+.plinks a:hover{border-color:var(--accent)}
+.nav2{display:flex;justify-content:space-between;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.nav2 button{color:var(--muted);font-size:14.5px}.nav2 button:hover{color:var(--text)}
 
-@media (max-width:900px){
-  .nav a.l{display:none}
-  .hero{padding-top:120px}
-  .hero .sub,.about,.cols{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .grid{grid-template-columns:1fr}.card.big{grid-column:auto}.card.big .shot{aspect-ratio:16/10}
-  .more,.links{grid-template-columns:1fr}
-  .job{grid-template-columns:1fr;gap:6px}.job .k{text-align:left}
-  .contact{padding:56px 26px}
-  .sheet-in{padding:28px 22px 50px}
-  .reel-item{width:300px}
-  .meta{grid-template-columns:1fr}
-  .filters{top:72px}
-}
-@media (prefers-reduced-motion:reduce){.reel-track{animation:none}.card{opacity:1;transform:none}}
+@media(max-width:980px){.hgrid,.about,.sheet .cols{grid-template-columns:1fr}.intro{max-width:460px}.feat{grid-template-columns:1fr}.squares{grid-template-columns:repeat(3,1fr)}.minis,.ach,.links{grid-template-columns:1fr 1fr}.ac.hero2{grid-column:span 2}.job{grid-template-columns:1fr}.job .k{justify-content:flex-start}.hstats{grid-template-columns:1fr 1fr}.nav a.l{display:none}}
+@media(max-width:600px){.squares,.minis,.ach,.links,.hcards{grid-template-columns:1fr 1fr}.minis,.links,.hcards{grid-template-columns:1fr}.ac.hero2{grid-column:span 2}.sheet-in{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="grain"></div>
-
 <nav class="nav">
-  <a href="#top" class="me"><i></i>Laith Abuhannun</a>
+  <a href="#top" class="me">Laith<b>.</b></a>
   <a class="l" href="#work">Work</a>
   <a class="l" href="#experience">Experience</a>
   <a class="l" href="#about">About</a>
-  <a class="cta" href="#contact">Contact</a>
+  <a class="cta" href="#contact">Get in touch</a>
 </nav>
 
 <header class="hero" id="top">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
-    <span class="eyebrow"><b></b>Open to AI & software roles · Sydney</span>
-    <h1>I build AI that <em>actually</em> ships.</h1>
-    <div class="sub">
+    <div class="hgrid">
       <div>
-        <p class="lead">I'm Laith, an <b>AI and software engineer</b> from UTS. I co-founded <b>GymGPT</b>, built the <b>ownaAI helpdesk agent</b> at OWNA, and spent my honours year teaching models to find ships in radar images. Everything below is real and running.</p>
+        <span class="status"><i></i>UTS grad · open to AI & software roles · Sydney</span>
+        <h1><span class="ln"><span>Laith</span></span><span class="ln"><span><em>Abuhannun.</em></span></span></h1>
+        <div class="rot">I build AI that <span class="words" id="rot"><span class="on">actually ships.</span><span>finds the fracture.</span><span>trains your workout.</span><span>knows why it broke.</span><span>spots the ship.</span></span></div>
+        <p class="lead">AI and software engineer, fresh out of <b>UTS (Computer Science, Honours)</b>. I co-founded <b>GymGPT</b>, built AI agents at <b>OWNA</b> and <b>Faybl</b>, and spent my honours year teaching models to find ships in radar.</p>
         <div class="btns">
-          <a class="btn p" href="#work">See the work ↓</a>
-          <a class="btn g" href="https://www.linkedin.com/in/laith2003" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn g" href="https://github.com/LaithAbuhannun" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn p" href="#work">See my work ↓</a>
+          <a class="btn" href="https://www.linkedin.com/in/laith2003" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/LaithAbuhannun" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="meta">
-        <div><span>Based in</span>Sydney, Australia</div>
-        <div><span>Degree</span>B. Computing Science (Hons), UTS</div>
-        <div><span>Focus</span>Agents, CV, full-stack</div>
+      <div class="intro rv" id="intro">
+        <img src="media/laith.jpg" alt="Laith Abuhannun" id="introPoster">
+        <span class="tag"><i></i>Hi, I'm Laith</span>
       </div>
     </div>
-  </div>
-  <div class="reel"><div class="reel-track" id="reel"></div></div>
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>1</b><span>app live on the App Store, co-founded and built</span></div>
-      <div class="stat"><b>~600</b><span>support tickets a week the ownaAI agent was built to deflect</span></div>
-      <div class="stat"><b>30<em>/</em>30</b><span>outages correctly diagnosed in Rootline's benchmark</span></div>
-      <div class="stat"><b>8</b><span>segmentation models compared in my honours research</span></div>
+    <div class="hstats rv">
+      <div><b>1</b><span>app live on the App Store</span></div>
+      <div><b>3</b><span>AI internships</span></div>
+      <div><b>30<em>/</em>30</b><span>outages diagnosed in Rootline's benchmark</span></div>
+      <div><b>Dean's</b><span>List 2026 · UTS FEIT</span></div>
     </div>
   </div>
 </header>
 
+<div class="band"><div class="track" id="band"></div></div>
+
+<section class="statement wrap">
+  <p class="rv">I like taking a messy problem, like <span class="hl">a missed fracture</span>, <span class="hl">a site that's down for no reason</span> or <span class="hl">a gym session with no plan</span>, and turning it into something that <em>just works.</em></p>
+</section>
+
 <section class="s" id="work">
   <div class="wrap">
     <div class="sh">
-      <div><span class="idx">01 · Selected work</span><h2>Things I've <em>built</em></h2></div>
-      <p>Newest first. Hover a project for a preview. Click it to watch the trailer and read how it works.</p>
+      <div><span class="idx">01 · Selected work</span><h2>Things I've <em>built.</em></h2></div>
+      <p class="eye">click any for the demo and the full story</p>
     </div>
-    <div class="filters" id="filters"></div>
-    <div id="projects"></div>
-    <div class="more-h">More projects</div>
-    <div class="more" id="more"></div>
+    <div class="feat" id="feat"></div>
+    <div class="subh">Also built</div>
+    <div class="squares" id="squares"></div>
+    <div class="minis" id="minis"></div>
   </div>
 </section>
 
 <section class="s" id="experience">
   <div class="wrap">
     <div class="sh">
-      <div><span class="idx">02 · Experience</span><h2>Where I've <em>worked</em></h2></div>
-      <p>From fixing game machines on a shop floor to deploying an AI agent inside production childcare software.</p>
+      <div><span class="idx">02 · Experience</span><h2>Where I've <em>worked.</em></h2></div>
+      <p class="eye">three AI roles, three very different problems</p>
     </div>
     <div class="exp" id="jobs"></div>
   </div>
@@ -294,24 +316,46 @@ footer{display:flex;justify-content:space-between;padding:40px 0 50px;color:var(
 
 <section class="s" id="about">
   <div class="wrap">
-    <div class="sh"><div><span class="idx">03 · About</span><h2>The short <em>version</em></h2></div></div>
+    <div class="sh"><div><span class="idx">03 · About</span><h2>The person behind <em>the code.</em></h2></div></div>
     <div class="about">
-      <div class="big">
-        <p>I like taking a messy problem, like <b>a support queue with 600 tickets a week</b> or <b>a pile of business cards nobody types in</b>, and turning it into something that just works.</p>
-        <p style="margin-top:22px">Most of my work sits where AI meets a real product: agents, retrieval, computer vision, and the <em>boring but important</em> parts around them like testing, safety checks and deployment.</p>
-        <p style="margin-top:22px;font-size:.75em;color:var(--muted)">Before tech I worked guest service at Timezone and tutored maths, so I'm comfortable explaining technical things to people who only care that it works. I speak English and Arabic. Dean's List 2026, former Vice President of the UTS AI Society.</p>
+      <div class="big rv">
+        <p>I'm a <b>22-year-old engineer from Sydney</b> who likes AI best when it's inside a real product: <em>agents</em>, retrieval, computer vision, and the unglamorous parts around them like testing, safety checks and deployment.</p>
+        <p style="margin-top:22px">Before tech I worked guest service at Timezone, so I'm comfortable explaining technical things to people who only care that it works. I speak <b>English and Arabic</b>.</p>
       </div>
-      <div class="skills" id="skills"></div>
+      <div>
+        <div class="edu rv"><h5>Education</h5><div class="deg">Bachelor of Computing Science (Honours)</div><div class="u">University of Technology Sydney · AI major · finished 2026</div><div class="badge">★ Dean's List 2026</div></div>
+        <div class="skills rv" id="skills"></div>
+      </div>
     </div>
+
+    <div class="hob">
+      <div class="sh"><div><span class="idx">Off the keyboard</span><h2>When I'm not <em>coding.</em></h2></div></div>
+      <div class="hmarq"><div class="track" id="hm1"></div></div>
+      <div class="hmarq" style="border-top:0"><div class="track rev" id="hm2"></div></div>
+      <div class="hcards">
+        <div class="hc rv"><span class="ic">⚽</span><h4>I play <em>football.</em></h4><p>Playing whenever I get the chance, and always watching the big games.</p></div>
+        <div class="hc rv"><span class="ic">🥊</span><h4>I train <em>combat sports.</em></h4><p>Training keeps me disciplined, and I follow the fights closely.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="achievements">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="idx">04 · Achievements</span><h2>Awards &amp; <em>certificates.</em></h2></div>
+      <p class="eye">from LinkedIn</p>
+    </div>
+    <div class="ach" id="ach"></div>
   </div>
 </section>
 
 <section class="wrap" id="contact">
   <div class="contact">
-    <span class="idx">04 · Contact</span>
-    <h2>Let's build <em>something.</em></h2>
-    <p>I'm open to graduate and junior roles in AI engineering, software and data. LinkedIn is the quickest way to reach me.</p>
-    <div class="links">
+    <span class="idx">05 · Contact</span>
+    <h2 class="rv">Let's <em>talk.</em></h2>
+    <p class="rv">I'm open to graduate and junior roles in AI engineering, software and data. LinkedIn is the quickest way to reach me.</p>
+    <div class="links rv">
       <a href="https://www.linkedin.com/in/laith2003" target="_blank" rel="noopener"><div><span>LinkedIn</span>in/laith2003</div>↗</a>
       <a href="https://github.com/LaithAbuhannun" target="_blank" rel="noopener"><div><span>GitHub</span>LaithAbuhannun</div>↗</a>
       <a href="https://appgymgpt.com" target="_blank" rel="noopener"><div><span>GymGPT</span>appgymgpt.com</div>↗</a>
@@ -329,209 +373,183 @@ footer{display:flex;justify-content:space-between;padding:40px 0 50px;color:var(
 </div>
 
 <script>
+const V = 6;
 const GH = 'https://github.com/LaithAbuhannun/';
 const P = [
- {id:'rootline', v:'rootline', year:2026, when:'Dec 2026', kind:'Personal project', cats:['Full-stack','Systems'], big:true, live:'Live',
-  t:'Rootline', one:'Most uptime tools tell you a site is down. Rootline tells you why.',
-  d:'A monitoring tool that checks any website layer by layer, the same path a real request takes, and explains the root cause of an outage in plain English. Paste a link and it watches the site around the clock.',
-  b:['Checks DNS, network route, TCP, the TLS certificate and HTTP every 10 seconds, mostly with raw sockets, and tells apart cases like "connection refused" (app crashed) from "timeout" (firewall).',
-     'Built a fake network with Linux network namespaces, injected six kinds of faults with iptables and tc, and benchmarked the diagnosis from 93% up to 100% over 30 runs.',
-     'Automatic incidents with debouncing, live logs and a hand-built SVG dashboard. Deployed on Render with Docker and Gunicorn, with password and SSRF protection.'],
-  s:['Python','Flask','SQLite','Linux networking','Docker','GitHub Actions'],
-  l:[['Live app','https://rootline-je9x.onrender.com'],['Demo (no login)','https://laithabuhannun.github.io/rootline/'],['Code',GH+'rootline']],
-  cap:'Real recordings: monitoring test sites locally, then the Linux lab replay.'},
- {id:'hardshipdesk', v:'hardshipdesk', year:2026, when:'Nov 2026', kind:'Personal project', cats:['Full-stack'],
-  t:'HardshipDesk', one:'A lender CRM that makes sure no hardship request misses its 21-day legal deadline.',
-  d:'Under the National Credit Code a lender has 21 days to respond to a hardship notice, and banks have been fined millions for missing it. HardshipDesk puts a live countdown on every case.',
-  b:['Every notice gets a live countdown, and the dashboard shows what is late or due soon at a glance.',
-     'Logging a notice, requesting info and recording a decision all update the deadline rules automatically.',
-     'React, Redux and MUI on the front; ASP.NET Core and SQL Server stored procedures behind it; Hangfire for the daily deadline check.'],
-  s:['React','Redux','TypeScript','ASP.NET Core','SQL Server','Hangfire'],
-  l:[['Live demo','https://laithabuhannun.github.io/hardshipdesk/'],['Code',GH+'hardshipdesk']],
-  cap:'Recording of the live demo: logging a notice, opening a case and recording a decision.'},
- {id:'scribe', v:'scribe', year:2026, when:'Nov 2026', kind:'Personal project', cats:['AI & ML'],
-  t:'Local Clinical Scribe', one:'An AI scribe for GP consults that runs completely offline.',
-  d:'Speech in, structured clinical note out, without any audio or patient data ever leaving the clinic’s computer.',
-  b:['Speech to text with faster-whisper, then a small quantised LLM through llama.cpp drafts a structured note.',
-     'The scribe is never allowed to diagnose. A validator catches even hedged wording like “consistent with”, and a CI release gate fails the build if it slips.',
-     'Evaluated on scripted consults for fact recall, made-up facts, safety violations, speed and memory.'],
-  s:['Python','faster-whisper','llama.cpp','JSON schema','CI'],
-  l:[['Project site','https://laithabuhannun.github.io/local-clinical-scribe/'],['Code',GH+'local-clinical-scribe']],
-  cap:'Recording of the project site: switching example consults and testing the safety validator.'},
- {id:'ships', v:'ship', year:2026, when:'Feb – Nov 2026', kind:'Honours research · UTS', cats:['AI & ML','Research'], big:true,
-  t:'Maritime ship segmentation', one:'Finding ships that turn off their trackers, straight from satellite radar.',
-  d:'My honours thesis. Ships can switch off their tracking transponders, so I tested how well modern segmentation models can find and outline them in SAR radar and optical images.',
-  b:['Compared six model families (eight variants) on SSDD, HRSID and a visible-light dataset, plus transfer to LS-SSD.',
-     'Wrote the data prep, training pipelines and one shared evaluator for mask AP, precision, recall and real end-to-end FPS.',
-     'Published the whole study, including the runs that didn’t work, as an interactive site and report. Supervised by Dr Nabin Sharma.'],
-  s:['PyTorch','YOLO','RF-DETR','MMDetection','ClearML','Computer vision'],
-  l:[['Project site','https://laithabuhannun.github.io/maritime-ship-segmentation/'],['Code',GH+'maritime-ship-segmentation']],
-  cap:'Recording of the project site: scrolling the study and scrubbing the annotation slider.'},
- {id:'ledgermatch', v:'ledgermatch', year:2026, when:'Nov 2026', kind:'Personal project', cats:['Full-stack'],
-  t:'LedgerMatch', one:'Reconciling payment records against bank settlement files, without the spreadsheets.',
-  d:'A workspace for cash operations analysts to match internal payment records against bank settlement files and follow every mismatch through to a decision.',
-  b:['Import both exports, map the columns and preview before comparing.',
-     'Flags missing records, amount and currency differences and duplicates, using BigDecimal maths so money never drifts.',
-     'Every reviewer decision and past run is kept, so nobody redoes yesterday’s investigation.'],
-  s:['Java','Spring Boot','PostgreSQL','Flyway','Docker'],
-  l:[['Code',GH+'ledgermatch']], cap:'Walkthrough of the app’s real screens, using synthetic settlement data.'},
- {id:'owna', v:'owna', year:2026, when:'Jun – Oct 2026', kind:'Work · OWNA', cats:['AI & ML'],
-  t:'ownaAI helpdesk agent', one:'An AI agent inside a childcare platform’s helpdesk, answering questions before they become tickets.',
-  d:'OWNA runs childcare software and gets around 600 support tickets a week. I designed and built an agent that sits inside their helpdesk and deflects the common ones.',
-  b:['Dug through a year of tickets in MongoDB to find what was worth automating, which pointed us at login and access problems first.',
-     'Built it as one service with three parts: a Ticket Helper that only reads guides, an Investigator with read-only account tools, and a Watcher job that routes stale tickets.',
-     'Integrated the UI into their .NET portal with a Python FastAPI and LangGraph backend on Azure, with PII redaction before anything reaches the model.'],
-  s:['Python','FastAPI','LangGraph','MongoDB Atlas','.NET','Azure'],
-  l:[], cap:'Architecture animation. The real system is internal, so no customer data is shown.'},
- {id:'gymgpt', v:'gymgpt', year:2026, when:'Live since Aug 2026', kind:'Startup · co-founder', cats:['Startup','AI & ML'], big:true, live:'On the App Store',
-  t:'GymGPT', one:'An AI fitness coach that writes your program around your goal, equipment and schedule.',
+ {id:'gymgpt', v:'gymgpt', when:'Live since Aug 2026', kind:'Startup · co-founder', live:'On the App Store',
+  t:'GymGPT', one:'An AI personal trainer that writes your program around your goal, equipment and schedule.',
   d:'Live on the App Store. You tell it your goal, your equipment and how many days you can train, and it builds the plan, then helps with food, progress and questions along the way.',
   b:['Built the workout pipeline as a chain of AI agents: one picks the split, another allocates exercises with equipment priority tiers and muscle coverage rules.',
      'Filtered a large exercise dataset into a clean library by gender, difficulty and equipment, tested against 50+ persona test cases.',
      'Added an AI body scan and nutrition scanner, tracked onboarding drop-off with PostHog, and made AI UGC with Higgsfield for marketing.'],
   s:['Flutter','Supabase','Python','LLM agents','PostHog'],
-  l:[['appgymgpt.com','https://appgymgpt.com']], cap:'Recorded in the iOS Simulator: the AI chat building a real plan.'},
- {id:'ed', v:'ed', year:2026, when:'Mar – May 2026', kind:'Data science project', cats:['AI & ML','Research'],
-  t:'ED wait-time prediction', one:'Using a local LLM to read triage complaints and predict how long patients wait.',
-  d:'Can a small local LLM read a patient’s chief complaint and add useful signal to predicting door-to-room wait in an emergency department? I tested it on 117,835 real, de-identified visits.',
-  b:['Ran Qwen2.5-3B-Instruct locally to score each chief complaint’s urgency, then used the scores as features for the wait-time model.',
-     'Fixed calibration problems (scores that weren’t monotonic and bunched at level 3) with a tighter rubric, smaller batches and chain-of-thought.',
-     'Audited the scores with Spearman correlation against real wait-time quintiles. One surprise in the data: “urgent” patients waited longer than less urgent ones.'],
-  s:['Python','pandas','Qwen2.5','scikit-learn','Jupyter'],
-  l:[['Code',GH+'emergency-department']], cap:'Chart made from the project’s dataset (MC-MED).'},
- {id:'planner', v:'dayplanner', year:2025, when:'Nov 2025', kind:'Personal project', cats:['AI & ML'],
-  t:'Personal Day Assistant', one:'One click and an agent reads my calendar, inbox and the weather, then plans my day.',
-  d:'A browser agent that opens Google Calendar, Gmail and the weather in a real Chrome window, captures them, and writes a daily brief.',
-  b:['Drives real Chrome with Playwright and a persistent profile, so it stays signed in like a person would.',
-     'Pulls today’s meetings, top unread emails and the forecast, then writes a plan ordered by what matters first.'],
-  s:['Python','Playwright','ConnectOnion','LLM agents'],
-  l:[['Code',GH+'agent-day-planner']], cap:'Screen recording of it running.'},
- {id:'medsent', v:'medsent', year:2025, when:'Oct 2025', kind:'Personal project · UTS AI Showcase', cats:['AI & ML'],
+  l:[['appgymgpt.com','https://appgymgpt.com']]},
+ {id:'rootline', v:'rootline', when:'Dec 2026', kind:'Personal project', live:'Live',
+  t:'Rootline', one:'Most uptime tools tell you a site is down. Rootline tells you why.',
+  d:'A monitoring tool that checks any website layer by layer, the same path a real request takes, and explains the root cause of an outage in plain English. Paste a link and it watches the site around the clock.',
+  b:['Checks DNS, network route, TCP, the TLS certificate and HTTP every 10 seconds, mostly with raw sockets, and tells apart cases like "connection refused" (app crashed) from "timeout" (firewall).',
+     'Built a fake network with Linux network namespaces, injected six kinds of faults with iptables and tc, and benchmarked the diagnosis from 93% up to 100% over 30 runs.',
+     'Automatic incidents with debouncing, live logs and a hand-built SVG dashboard. Deployed on Render with Docker and Gunicorn, with password and SSRF protection.'],
+  s:['Python','Flask','SQLite','Linux networking','Docker'],
+  l:[['Live app','https://rootline-je9x.onrender.com'],['Demo (no login)','https://laithabuhannun.github.io/rootline/'],['Code',GH+'rootline']]},
+ {id:'ships', v:'ship', when:'Feb – Nov 2026', kind:'Honours research · UTS',
+  t:'Maritime Ship Segmentation', one:'Finding ships that switch off their trackers, straight from satellite radar.',
+  d:'My honours thesis. Ships can switch off their tracking transponders, so I tested how well modern segmentation models can find and outline them in SAR radar and optical images.',
+  b:['Compared six model families (eight variants) on SSDD, HRSID and a visible-light dataset, plus transfer to LS-SSD.',
+     'Wrote the data prep, training pipelines and one shared evaluator for mask AP, precision, recall and real end-to-end FPS.',
+     'Published the whole study, including the runs that didn’t work, as an interactive site and report. Supervised by Dr Nabin Sharma.'],
+  s:['PyTorch','YOLO','RF-DETR','MMDetection','ClearML'],
+  l:[['Project site','https://laithabuhannun.github.io/maritime-ship-segmentation/'],['Code',GH+'maritime-ship-segmentation']]},
+ {id:'fracture', v:'fracture', when:'Mar – May 2026', kind:'UTS team project · Studio 2',
+  t:'FractureScan AI', one:'Upload an X-ray and every likely fracture gets boxed and written up.',
+  d:'Hairline fractures are easy to miss on a busy shift. FractureScan is a decision-support tool: a YOLO26 detector boxes likely fractures, an LLM writes a short radiology-style summary, and every scan is saved and exportable as a PDF. Built with a team of six.',
+  b:['Compared four YOLO26 setups on FracAtlas (4,083 X-rays, 4.7 : 1 class imbalance), changing one thing at a time.',
+     'Found that a bigger model barely helped and built-in augmentation hurt, while balancing the classes (717 → 3,584 fractured X-rays) lifted recall by about 26%.',
+     'FastAPI backend serving the model and a Gemini summary; React front end with patient library, annotated images and PDF reports.'],
+  s:['YOLO26','PyTorch','FastAPI','React','Gemini'],
+  l:[['Project page','https://laithabuhannun.github.io/fracturescan-ai/'],['Code',GH+'fracturescan-ai']]},
+ {id:'medsent', v:'medsent', when:'Oct 2025', kind:'Personal project · UTS AI Showcase',
   t:'Medical Sentiment Analysis', one:'A fine-tuned NLP model that reads how patients are feeling, with a live dashboard.',
   d:'Clinical and patient-style language is different from tweets or movie reviews, so I fine-tuned a transformer on medical-style text and built a dashboard around it for triage and patient-experience teams.',
   b:['Fine-tuned DistilBERT into negative, neutral and positive, reaching about 0.997 accuracy on the held-out set.',
      'Flask API serves the model in real time; every analysis is logged and rolled up into metrics and charts.',
      'A safety layer flags risky language for human follow-up, separate from the sentiment score. Shown at the UTS AI Showcase.'],
-  s:['Python','PyTorch','Transformers','DistilBERT','Flask','Chart.js'],
-  l:[['Code',GH+'medicalsentimentanalysis']], cap:'The real dashboard, replaying predictions from the model’s own logs.'},
- {id:'bcr', v:'bcr', year:2025, when:'2025', kind:'Personal project · UTS AI Showcase', cats:['AI & ML','Full-stack'],
+  s:['PyTorch','Transformers','DistilBERT','Flask','Chart.js'],
+  l:[['Code',GH+'medicalsentimentanalysis']]},
+ {id:'bcr', v:'bcr', when:'2025', kind:'Personal project · UTS AI Showcase',
   t:'Business Card Reader', one:'Photo of a pile of business cards in, clean contacts out.',
   d:'I trained the detection model and built the whole app around it, from the camera to your contacts.',
   b:['Custom YOLOv8 model finds and crops every card in the photo, even several at once (mAP@0.5 ≈ 0.84).',
      'Vision AI reads each card into name, company, phone and email.',
-     'You review and fix the results in the browser, then save them to your own contacts. Shown at the UTS AI Showcase.'],
-  s:['YOLOv8','Python','Flask','JavaScript','Vision AI'],
-  l:[['Code',GH+'businesscardreader']], cap:'My own recording on a phone: scan, detect, edit and save.'},
+     'You review and fix the results in the browser, then save them to your contacts. Shown at the UTS AI Showcase.'],
+  s:['YOLOv8','Python','Flask','JavaScript'],
+  l:[['Code',GH+'businesscardreader']]},
+];
+const S = [
+ {id:'hardshipdesk', v:'hardshipdesk', when:'Nov 2026', kind:'Personal project', t:'HardshipDesk', one:'A lender CRM that makes sure no hardship request misses its 21-day legal deadline.',
+  d:'Under the National Credit Code a lender has 21 days to respond to a hardship notice, and banks have been fined millions for missing it. HardshipDesk puts a live countdown on every case.',
+  b:['Every notice gets a live countdown, and the dashboard shows what is late or due soon at a glance.','Logging a notice, requesting info and recording a decision all update the deadline rules automatically.','React, Redux and MUI on the front; ASP.NET Core and SQL Server stored procedures behind it; Hangfire for the daily deadline check.'],
+  s:['React','Redux','ASP.NET Core','SQL Server','Hangfire'], l:[['Live demo','https://laithabuhannun.github.io/hardshipdesk/'],['Code',GH+'hardshipdesk']]},
+ {id:'scribe', v:'scribe', when:'Nov 2026', kind:'Personal project', t:'Local Clinical Scribe', one:'An AI scribe for GP consults that runs completely offline.',
+  d:'Speech in, structured clinical note out, without any audio or patient data ever leaving the clinic’s computer.',
+  b:['Speech to text with faster-whisper, then a small quantised LLM through llama.cpp drafts a structured note.','The scribe is never allowed to diagnose. A validator catches even hedged wording like “consistent with”, and a CI release gate fails the build if it slips.','Evaluated on scripted consults for fact recall, made-up facts, safety violations, speed and memory.'],
+  s:['Python','faster-whisper','llama.cpp','CI'], l:[['Project site','https://laithabuhannun.github.io/local-clinical-scribe/'],['Code',GH+'local-clinical-scribe']]},
+ {id:'ledgermatch', v:'ledgermatch', when:'Nov 2026', kind:'Personal project', t:'LedgerMatch', one:'Reconciling payment records against bank settlement files, without the spreadsheets.',
+  d:'A workspace for cash operations analysts to match internal payment records against bank settlement files and follow every mismatch through to a decision.',
+  b:['Import both exports, map the columns and preview before comparing.','Flags missing records, amount and currency differences and duplicates, using BigDecimal maths so money never drifts.','Every reviewer decision and past run is kept, so nobody redoes yesterday’s investigation.'],
+  s:['Java','Spring Boot','PostgreSQL','Docker'], l:[['Code',GH+'ledgermatch']]},
+ {id:'ed', v:'ed', when:'Mar – May 2026', kind:'Data science project', t:'ED Wait-Time Prediction', one:'Using a local LLM to read triage complaints and predict how long patients wait.',
+  d:'Can a small local LLM read a patient’s chief complaint and add useful signal to predicting door-to-room wait in an emergency department? I tested it on 117,835 real, de-identified visits.',
+  b:['Ran Qwen2.5-3B-Instruct locally to score each chief complaint’s urgency, then used the scores as features for the wait-time model.','Fixed calibration problems with a tighter rubric, smaller batches and chain-of-thought.','Audited the scores with Spearman correlation against real wait-time quintiles. One surprise: “urgent” patients waited longer than less urgent ones.'],
+  s:['Python','pandas','Qwen2.5','scikit-learn'], l:[['Code',GH+'emergency-department']]},
+ {id:'planner', v:'dayplanner', when:'Nov 2025', kind:'Personal project', t:'Personal Day Assistant', one:'One click and an agent reads my calendar, inbox and the weather, then plans my day.',
+  d:'A browser agent that opens Google Calendar, Gmail and the weather in a real Chrome window, captures them, and writes a daily brief.',
+  b:['Drives real Chrome with Playwright and a persistent profile, so it stays signed in like a person would.','Pulls today’s meetings, top unread emails and the forecast, then writes a plan ordered by what matters first.'],
+  s:['Python','Playwright','LLM agents'], l:[['Code',GH+'agent-day-planner']]},
 ];
 const MORE = [
- ['Diabetes Prediction','2025','A Keras model behind a small web app: enter health metrics, get a prediction with live metrics.','TensorFlow · Flask',GH+'diabetes-prediction'],
- ['Rain Tomorrow Prediction','2025','Kaggle class challenge on Australian weather data. Ranked 36th on the leaderboard.','scikit-learn · MLP',GH+'RainTomorrowPrediction'],
- ['Net Metrics Logger','2025','Logs download, upload and ping to CSV and plots when your internet actually dipped.','Python · matplotlib',GH+'net-metrics-logger'],
+ ['Diabetes Prediction','2025','A Keras model behind a small web app: enter health metrics, get a prediction.','TensorFlow · Flask',GH+'diabetes-prediction'],
+ ['Rain Tomorrow Prediction','2025','Kaggle class challenge on Australian weather data. Ranked 36th.','scikit-learn · MLP',GH+'RainTomorrowPrediction'],
+ ['Net Metrics Logger','2025','Logs download, upload and ping to CSV and plots when your internet dipped.','Python · matplotlib',GH+'net-metrics-logger'],
  ['Image Generator','2025','A text-to-image REST API powered by Stable Diffusion XL.','SDXL · Flask',GH+'imagegenerator'],
  ['COVID X-ray Classifier','2024','A simplified ResNet that classifies chest X-rays.','PyTorch · CNN',GH+'CovidImageRecognition'],
- ['NLP & Data Exploration','2024','Uni coursework notebooks on text processing and exploratory analysis.','Python · pandas',GH+'NLP'],
+ ['NLP & Data Exploration','2024','Uni notebooks on text processing and exploratory analysis.','Python · pandas',GH+'NLP'],
 ];
 const JOBS = [
- ['Jun – Oct 2026','AI Engineer','OWNA · Sydney','Paid graduate-rate role after my internship. Designed, built and deployed the ownaAI helpdesk agent inside OWNA’s childcare platform.','LangGraph · MongoDB · Azure'],
- ['2026 – now','Co-founder','GymGPT (AITC Pty Ltd)','Co-founded and launched an AI fitness coach on the App Store. Agent pipeline, product and marketing.','Flutter · Supabase'],
- ['Jan – May 2026','AI Analyst Intern','Faybl · Sydney','Benchmarked LLMs empirically and ran QA on AI workflows for a financial advice startup.','LLM evaluation'],
- ['Jun – Jul 2025','AI Intern','Edgo · Amman, Jordan','Started in IT support across Windows, macOS and Linux, then built Power Automate and Microsoft 365 automations.','Power Automate · AI Builder'],
- ['Mar 2024 – Apr 2025','Guest Service','Timezone · Sydney','Customer service, POS and fixing game machines on the floor.',''],
+ ['Jun – Oct 2026','Artificial Intelligence Engineer','OWNA · Sydney · on-site',
+  ['Analysed past support tickets to find the questions that came up most, then worked out which ones could be handled automatically.',
+   'Built a RAG-based AI agent with LangGraph that searches OWNA’s knowledge base and queries the database to investigate staff and parent issues, not just answer from a script.',
+   'Learned MongoDB and .NET by building features directly on OWNA’s software portal.'],
+  ['RAG','LangGraph','MongoDB','.NET','Python']],
+ ['Jan – May 2026','AI Intern','Faybl · Sydney · remote',
+  ['Faybl wanted each question sent to the right model for its complexity, so I ran experiments comparing models on cost, accuracy and speed.',
+   'Wrote Python test scripts and a 1,102-question benchmark from 229 documents to measure response times and whether answers held up over 24 hours.',
+   'Compared GPT-5 and Claude Sonnet 4.5 across four financial-advice stages and shared the trade-offs with the developers.'],
+  ['LLM evaluation','Python','Benchmarking']],
+ ['Jun – Jul 2025','AI Intern','Edgo · Amman, Jordan · on-site',
+  ['Automated staff onboarding and offboarding with Power Automate and Microsoft 365.',
+   'Automated invoice extraction with Microsoft AI Builder, so staff no longer typed invoices in by hand.',
+   'Built an AI-assisted Outlook tool that flags phishing and scam emails before staff open them.'],
+  ['Power Automate','AI Builder','Microsoft 365']],
 ];
 const SKILLS = [
  ['AI & ML',['LLM agents','RAG','LangGraph','PyTorch','YOLO','Transformers','Computer vision','Evaluation']],
  ['Software',['Python','TypeScript','React','Java / Spring','.NET','Flask / FastAPI','Flutter']],
- ['Data & infra',['MongoDB','PostgreSQL','SQL Server','Supabase','Docker','Azure','Linux networking','CI/CD']],
+ ['Data & infra',['MongoDB','PostgreSQL','SQL Server','Supabase','Docker','Azure','Linux','CI/CD']],
+];
+const ACH = [
+ ['Jan 2026',"Dean's List 2026",'UTS · Faculty of Engineering & IT','Recognised for outstanding academic achievement in Engineering and IT.',1],
+ ['Jul 2025','AI Automation Internship','Edgo','Certificate of completion for Microsoft 365 automation, AI tools and documentation.'],
+ ['Nov 2025','Intro to AI & ML on Google Cloud','Google Cloud Skills Boost',''],
+ ['Aug 2025','Introduction to Generative AI','Google Cloud Skills Boost',''],
+ ['Aug 2025','Professional ML Engineer Study Guide','Google Cloud Skills Boost',''],
+ ['Aug 2025','Data Analytics Job Simulation','Deloitte Australia · Forage',''],
+ ['May 2023','Data Structures & Algorithms','AlgoExpert','Completed 100 algorithm questions.'],
+ ['Nov 2022','Learn Git & GitHub','Codecademy',''],
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const poster = p => `media/${p.img || p.v}.jpg?v=5`;
 const PLAY = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>';
 
-// showreel
-const reelItems = P.filter(p => p.v && !p.portrait);
-$('#reel').innerHTML = [...reelItems, ...reelItems].map(p =>
-  `<div class="reel-item" data-open="${p.id}"><video src="media/${p.v}_p.mp4?v=5" poster="${poster(p)}" muted loop playsinline autoplay preload="metadata"></video><span>${esc(p.t)}</span></div>`).join('');
+// rotating words
+(() => { const w = [...document.querySelectorAll('#rot span')]; let i = 0;
+  setInterval(() => { w[i].classList.remove('on'); w[i].classList.add('out'); const o = w[i]; setTimeout(() => o.classList.remove('out'), 700);
+    i = (i + 1) % w.length; w[i].classList.add('on'); }, 2400); })();
 
-// filters
-const CATS = ['All', 'AI & ML', 'Full-stack', 'Research', 'Startup', 'Systems'];
-let cat = 'All';
-$('#filters').innerHTML = CATS.map(c => `<button data-cat="${c}" class="${c === cat ? 'on' : ''}">${c}<i>${c === 'All' ? P.length : P.filter(p => p.cats.includes(c)).length}</i></button>`).join('');
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  cat = b.dataset.cat;
-  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
-  renderProjects();
-});
+// band
+const BAND = ['AI <em>agents</em>','Computer <em>vision</em>','RAG','LLM <em>evaluation</em>','Full-stack','Flutter','FastAPI','PyTorch','Linux <em>networking</em>','YOLO'];
+$('#band').innerHTML = [...BAND, ...BAND].map(x => `<span>${x}</span>`).join('');
 
-function cardHTML(p, n) {
-  const media = p.portrait
-    ? `<img class="bgblur" src="${poster(p)}" alt=""><div class="fg"><img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy"></div><video data-src="media/${p.v}.mp4?v=5" muted loop playsinline preload="none"></video>`
-    : `<img src="${poster(p)}" alt="${esc(p.t)}" loading="lazy">${p.v ? `<video data-src="media/${p.v}_p.mp4?v=5" muted loop playsinline preload="none"></video>` : ''}`;
-  return `<a class="card ${p.big && cat === 'All' ? 'big' : ''}" href="#${p.id}" data-open="${p.id}">
-    <div class="shot ${p.portrait ? 'portrait' : ''}">${media}
-      <div class="ov"><span class="tag ${p.live ? 'live' : ''}">${esc(p.live || p.kind)}</span><span class="play">${PLAY}</span></div></div>
-    <div class="info"><div><h3>${esc(p.t)}</h3><p>${esc(p.one)}</p></div><div class="when">${String(n).padStart(2, '0')}<b>${esc(p.when)}</b></div></div></a>`;
-}
-function renderProjects() {
-  const list = P.filter(p => cat === 'All' || p.cats.includes(cat));
-  let html = '', y = null, n = 0, buf = [];
-  const flush = () => { if (buf.length) html += `<div class="grid">${buf.join('')}</div>`; buf = []; };
-  list.forEach(p => {
-    if (p.year !== y) { flush(); y = p.year; html += `<div class="year">${y}</div>`; }
-    buf.push(cardHTML(p, ++n));
-  });
-  flush();
-  $('#projects').innerHTML = html || '<p class="empty-filter">Nothing here yet.</p>';
-  observe();
-}
-// reveal + hover video
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-function observe() {
-  document.querySelectorAll('.card').forEach(c => {
-    io.observe(c);
-    const v = $('video', c); if (!v) return;
-    c.addEventListener('mouseenter', () => {
-      if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('ready'), { once: true }); }
-      v.currentTime = 0; v.play().catch(() => {});
-    });
-    c.addEventListener('mouseleave', () => v.pause());
-  });
-}
-renderProjects();
+// intro video (falls back to photo if not there yet)
+(() => { const v = document.createElement('video'); v.src = `media/intro.mp4?v=${V}`; v.playsInline = true; v.muted = true; v.loop = true; v.preload = 'auto';
+  v.addEventListener('loadeddata', () => { const box = $('#intro'); $('#introPoster').replaceWith(v); v.play().catch(()=>{});
+    const b = document.createElement('button'); b.className = 'snd'; b.innerHTML = '🔊 Tap for sound';
+    b.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } b.innerHTML = v.muted ? '🔊 Tap for sound' : '🔇 Mute'; };
+    box.appendChild(b); }, { once: true });
+  v.load(); })();
 
-$('#more').innerHTML = MORE.map(m => `<a class="mini" href="${m[4]}" target="_blank" rel="noopener"><div class="t">${esc(m[0])}<span>${m[1]} ↗</span></div><p>${esc(m[2])}</p><div class="stk">${esc(m[3])}</div></a>`).join('');
-$('#jobs').innerHTML = JOBS.map(j => `<div class="job"><div class="d">${esc(j[0])}</div><div><h4>${esc(j[1])}</h4><div class="o">${esc(j[2])}</div><p>${esc(j[3])}</p></div><div class="k">${esc(j[4])}</div></div>`).join('');
-$('#skills').innerHTML = SKILLS.map(s => `<div class="skill"><h5>${s[0]}</h5><div class="chips">${s[1].map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+// featured
+$('#feat').innerHTML = P.map((p, n) => `<a class="fc rv" href="#${p.id}" data-open="${p.id}">
+  <div class="th"><img src="media/thumbs/${p.v}.jpg?v=${V}" alt="${esc(p.t)}" loading="lazy"><video data-src="media/${p.v}_p.mp4?v=${V}" muted loop playsinline preload="none"></video>
+  <span class="num">${String(n + 1).padStart(2, '0')}</span><span class="play">${PLAY}</span></div>
+  <div class="info"><h3>${esc(p.t)}${p.live ? `<span class="live">${esc(p.live)}</span>` : ''}</h3><div class="when">${esc(p.when)}</div>
+  <p class="one">${esc(p.one)}</p><div class="stk">${p.s.map(esc).join(' · ')}</div></div></a>`).join('');
+$('#squares').innerHTML = S.map(p => `<a class="sq rv" href="#${p.id}" data-open="${p.id}"><img src="media/thumbs/${p.v}_sq.jpg?v=${V}" alt="${esc(p.t)}" loading="lazy"><div class="lbl">${esc(p.one)}</div></a>`).join('');
+$('#minis').innerHTML = MORE.map(m => `<a class="mini rv" href="${m[4]}" target="_blank" rel="noopener"><div class="t">${esc(m[0])}<span>${m[1]} ↗</span></div><p>${esc(m[2])}</p><div class="stk">${esc(m[3])}</div></a>`).join('');
+$('#jobs').innerHTML = JOBS.map(j => `<div class="job rv"><div class="d">${esc(j[0])}</div><div><h4>${esc(j[1])}</h4><div class="o">${esc(j[2])}</div><ul>${j[3].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="k">${j[4].map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$('#skills').innerHTML = SKILLS.map(s => `<div><h5>${s[0]}</h5><div class="chips">${s[1].map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$('#ach').innerHTML = ACH.map(a => `<div class="ac rv ${a[4] ? 'hero2' : ''}"><span class="y">${esc(a[0])}</span><h5>${esc(a[1])}</h5><span class="by">${esc(a[2])}</span>${a[3] ? `<p>${esc(a[3])}</p>` : ''}</div>`).join('');
+const H1 = ['<span class="f">Football</span>','<i>✦</i>','<span class="o">Combat sports</span>','<i>✦</i>','<span class="s">on the pitch</span>','<i>✦</i>'];
+const H2 = ['<span class="o">Football</span>','<i>✦</i>','<span class="f">Combat sports</span>','<i>✦</i>','<span class="s">in the ring</span>','<i>✦</i>'];
+$('#hm1').innerHTML = [...H1, ...H1, ...H1, ...H1].join(''); $('#hm2').innerHTML = [...H2, ...H2, ...H2, ...H2].join('');
+
+// reveal, highlights, hover previews
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14 });
+document.querySelectorAll('.rv,.hl,.job').forEach(el => io.observe(el));
+document.querySelectorAll('.statement .hl').forEach((h, i) => h.style.transitionDelay = (0.25 + i * 0.35) + 's');
+document.querySelectorAll('.fc').forEach(c => { const v = $('video', c);
+  c.addEventListener('mouseenter', () => { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('ready'), { once: true }); } v.currentTime = 0; v.play().catch(() => {}); });
+  c.addEventListener('mouseleave', () => v.pause()); });
 
 // project sheet
+const ALL = [...P, ...S];
 const modal = $('#modal');
 function open(id, push = true) {
-  const i = P.findIndex(p => p.id === id); if (i < 0) return;
-  const p = P[i], prev = P[i - 1], next = P[i + 1];
-  const hasTrailer = !!p.trailer;
-  const playerFor = which => p.v
-    ? `<video src="media/${p.v}.mp4?v=5" poster="${poster(p)}" controls autoplay playsinline></video>`
-    : `<img src="${poster(p)}" alt="${esc(p.t)}">`;
+  const i = ALL.findIndex(p => p.id === id); if (i < 0) return;
+  const p = ALL[i], prev = ALL[i - 1], next = ALL[i + 1];
   $('#sheet').innerHTML = `
-    <div class="kicker"><b>${esc(p.kind)}</b><span>${esc(p.when)}</span><span>${p.cats.map(esc).join(' · ')}</span></div>
+    <div class="kicker"><b>${esc(p.kind)}</b><span>${esc(p.when)}</span></div>
     <h3>${esc(p.t)}</h3><p class="desc">${esc(p.d)}</p>
-    ${hasTrailer ? `<div class="tabs"><button class="on" data-tab="trailer">Trailer</button><button data-tab="rec">Screen recording</button></div>` : ''}
-    <div class="player ${p.portrait ? 'portrait' : ''}" id="player">${playerFor(hasTrailer ? 'trailer' : 'rec')}</div>
-    <div class="cap">${esc(p.cap)}</div>
+    <div class="player"><video src="media/${p.v}.mp4?v=${V}" poster="media/thumbs/${p.v}.jpg?v=${V}" controls autoplay playsinline></video></div>
     <div class="cols">
       <div><h6>What I did</h6><ul class="pts">${p.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="side-box">
         <div><h6>Built with</h6><div class="chips">${p.s.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
-        ${p.l.length ? `<div><h6>Links</h6><div class="plinks">${p.l.map(([a, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}<span>↗</span></a>`).join('')}</div></div>` : '<div><h6>Links</h6><p class="cap" style="margin:0">Internal system, so the code is private.</p></div>'}
+        <div><h6>Links</h6><div class="plinks">${p.l.map(([a, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}<span>↗</span></a>`).join('')}</div></div>
       </div>
     </div>
     <div class="nav2">${prev ? `<button data-go="${prev.id}">← ${esc(prev.t)}</button>` : '<span></span>'}${next ? `<button data-go="${next.id}">${esc(next.t)} →</button>` : '<span></span>'}</div>`;
-  $('#sheet').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-    $('#sheet').querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-    $('#player').innerHTML = playerFor(b.dataset.tab);
-  });
   $('#sheet').querySelectorAll('[data-go]').forEach(b => b.onclick = () => open(b.dataset.go));
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; $('.sheet').scrollTop = 0;
@@ -539,7 +557,7 @@ function open(id, push = true) {
 }
 function close() {
   modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
-  $('#sheet').innerHTML = ''; document.body.style.overflow = '';
+  setTimeout(() => { $('#sheet').innerHTML = ''; }, 400); document.body.style.overflow = '';
   history.replaceState(null, '', '#work');
 }
 document.addEventListener('click', e => {
@@ -548,7 +566,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) close();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
-if (location.hash && P.some(p => p.id === location.hash.slice(1))) open(location.hash.slice(1), false);
+if (location.hash && ALL.some(p => p.id === location.hash.slice(1))) open(location.hash.slice(1), false);
 </script>
 </body>
 </html>
