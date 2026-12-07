@@ -84,6 +84,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .scrollcue:after{content:"";width:1px;height:38px;background:linear-gradient(var(--dim),transparent);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+.hero .wave .pulse{fill:none;stroke:#ffd9c8;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:90 910;stroke-dashoffset:1000;opacity:0;animation:pulseRun 2.6s 2.8s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes pulseRun{0%{stroke-dashoffset:1000;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.hero .wave .spark{fill:#fff;opacity:0;animation:fade .3s 2.8s forwards}
+.hero .wave .end{fill:var(--accent);opacity:0;animation:fade .6s 2.8s forwards,beat 2.6s 2.8s infinite}
+@keyframes beat{0%,100%{r:6}8%{r:10}16%{r:6}}
+.hero .wave{will-change:transform}
+/* section heartbeat lines */
+.hb{display:block;width:100%;height:46px;margin:-30px 0 34px;overflow:visible}
+.hb path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hb .base{stroke:var(--line2);stroke-width:1.4;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset 1.6s var(--ease)}
+.hb .hot{stroke:var(--accent);stroke-width:2.4;stroke-dasharray:120 1880;stroke-dashoffset:2000;opacity:0}
+.hb.in .base{stroke-dashoffset:0}
+.hb.in .hot{opacity:1}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats div{padding:30px 26px;border-left:1px solid var(--line)}
@@ -102,7 +115,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 
 /* section heads */
 .s{padding:40px 0 140px}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:26px;margin-bottom:46px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:26px;margin-bottom:46px;flex-wrap:wrap}
 .sh h2{font:400 clamp(54px,7.4vw,104px)/.92 var(--serif);letter-spacing:-.025em}
 .sh h2 em{color:var(--accent)}
 .sh .meta{font:400 13px/1.7 var(--mono);color:var(--muted);text-align:right}
@@ -380,10 +393,13 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
 
 <header class="hero" id="top">
   <div class="glow"></div>
-  <svg class="wave" viewBox="0 0 760 420" aria-hidden="true">
+  <svg class="wave" id="wave" viewBox="0 0 760 420" aria-hidden="true">
+    <defs><filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     <path class="ln2" d="M0 300 C 120 300, 150 300, 190 300 S 240 120, 270 300 S 300 380, 330 300 C 380 300, 420 300, 460 300 C 520 300, 560 80, 620 70 C 680 62, 720 140, 760 160"/>
-    <path class="ln" d="M0 280 C 120 280, 150 280, 190 280 L 215 280 L 240 150 L 268 360 L 292 230 L 312 280 C 380 280, 420 280, 460 280 C 520 280, 560 60, 640 52 C 700 46, 735 110, 760 135"/>
-    <circle cx="760" cy="135" r="6"/>
+    <path class="ln" id="hbpath" d="M0 280 C 120 280, 150 280, 190 280 L 215 280 L 240 150 L 268 360 L 292 230 L 312 280 C 380 280, 420 280, 460 280 C 520 280, 560 60, 640 52 C 700 46, 735 110, 760 135"/>
+    <path class="pulse" pathLength="1000" d="M0 280 C 120 280, 150 280, 190 280 L 215 280 L 240 150 L 268 360 L 292 230 L 312 280 C 380 280, 420 280, 460 280 C 520 280, 560 60, 640 52 C 700 46, 735 110, 760 135" filter="url(#glw)"/>
+    <circle class="spark" r="5" filter="url(#glw)"><animateMotion dur="2.6s" begin="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1"><mpath href="#hbpath"/></animateMotion></circle>
+    <circle class="end" cx="760" cy="135" r="6"/>
   </svg>
   <div class="wrap" style="width:100%">
     <span class="status"><i></i>UTS grad · open to AI &amp; software roles · Sydney</span>
@@ -513,7 +529,7 @@ footer{display:flex;justify-content:space-between;padding:70px 0 50px;color:var(
 </div>
 
 <script>
-const V = 11;
+const V = 12;
 const GH = 'https://github.com/LaithAbuhannun/';
 const P = [
  {id:'gymgpt', v:'gymgpt', when:'Live since Aug 2026', kind:'Startup · co-founder', live:'On the App Store',
@@ -758,6 +774,28 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 addEventListener('resize', onScroll); onScroll();
+
+
+// heartbeat line under every section title: draws in when it enters, then its pulse is driven by scrolling
+const ECGD = (() => { let d = 'M0 23'; let x = 0; const beats = [180, 520, 860, 1200, 1540, 1880];
+  beats.forEach(b => { d += ` L${b} 23 L${b + 14} 23 L${b + 26} 6 L${b + 40} 42 L${b + 52} 14 L${b + 62} 23`; x = b + 62; }); return d + ' L2000 23'; })();
+$$('.sh').forEach(sh => sh.insertAdjacentHTML('afterend', `<svg class="hb" viewBox="0 0 2000 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" pathLength="2000" d="${ECGD}"/><path class="hot" pathLength="2000" d="${ECGD}"/></svg>`));
+const ecgs = $$('.hb');
+const eio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .2 });
+ecgs.forEach(e => eio.observe(e));
+let lastY = scrollY, vel = 0, t0 = performance.now();
+const wave = $('#wave');
+(function loop(now) {
+  const y = scrollY; vel = vel * .9 + Math.abs(y - lastY) * .1; lastY = y;
+  const vh = innerHeight;
+  ecgs.forEach((e, i) => { if (!e.classList.contains('in')) return;
+    const r = e.getBoundingClientRect();
+    // position tied to scroll + a constant drift, so it moves on its own and races when you scroll
+    const p = ((vh - r.top) / (vh + r.height)) * 2000 + (now - t0) * .35 + i * 300;
+    const h = e.querySelector('.hot'); if (h) h.style.strokeDashoffset = 2000 - (p % 2000); });
+  if (wave && y < vh * 1.2) wave.style.transform = `translateY(${y * .25}px) scaleY(${1 + Math.min(vel, 40) / 120})`;
+  requestAnimationFrame(loop);
+})(t0);
 
 // project sheet
 const ALL = [...P, ...S];
